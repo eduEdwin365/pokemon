@@ -423,7 +423,8 @@ async function renderDetailView(id) {
       });
     });
   } catch (error) {
-    view.innerHTML = `<p class="rounded-2xl border border-rose-300 bg-rose-50 p-6 text-center text-rose-700 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">No se pudo cargar el Pokémon (${error.message}).</p>`;
+    view.innerHTML = '<p id="detailError" class="rounded-2xl border border-rose-300 bg-rose-50 p-6 text-center text-rose-700 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200"></p>';
+    document.getElementById('detailError').textContent = `No se pudo cargar el Pokémon (${error.message}).`;
   }
 }
 
